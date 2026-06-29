@@ -23,10 +23,16 @@ $technical = new TechnicalSupportHandler();
 $engineer = new EngineeringHandler();
 $management = new ManagementHandler();
 
-// chain
-$basic->setNext($technical)->setNext($engineer)->setNext($management);
+$ticket = new Ticket("T002","Abdalla", "App crashes on login", PriortyEnum::CRITICAL, CategoryEnum::BUG);
 
-$ticket = new Ticket("T002","Abdalla", "App crashes on login", PriortyEnum::HIGH, CategoryEnum::BUG);
+// main chain
+$basic->setNext($technical)->setNext($engineer);
+
+// skip engineering (replace it with management)
+if ($ticket->priorty == PriortyEnum::CRITICAL) {
+    $technical->setNext($management);
+}
+
 $basic->handle($ticket);
 
 foreach ($ticket->output() as $log) {

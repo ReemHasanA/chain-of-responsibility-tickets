@@ -9,7 +9,9 @@ abstract class Handler
     abstract function canHandle($ticket);
     public function setNext(Handler $handler)
     {
-        $this->next = $handler;
+        if ($this != $handler) {
+            $this->next = $handler;
+        }
 
         return $handler;
     }
@@ -25,8 +27,9 @@ abstract class Handler
         if($this->canHandle($ticket)){
             return $this->resolve($ticket);
         }
-
+        
         $ticket->addLog("[{$this->levelName}] Cannot handle {$ticket->id}, passing to next...");
+
         if($this->next)
         {
             return $this->next->handle($ticket);

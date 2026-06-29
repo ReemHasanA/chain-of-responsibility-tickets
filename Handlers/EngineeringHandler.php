@@ -13,6 +13,6 @@ class EngineeringHandler extends Handler
     {
         return ($ticket->priorty == PriortyEnum::HIGH 
         && ($ticket->category == CategoryEnum::BUG
-        || $ticket->category == CategoryEnum::TECHNICAL)) ;
+        || $ticket->category == CategoryEnum::TECHNICAL));
     }
 }
